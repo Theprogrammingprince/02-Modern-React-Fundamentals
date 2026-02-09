@@ -6,7 +6,7 @@ import PriceCalculator from "./PriceCalculator";
 import PaymentForm from "./PaymentForm";
 
 export default function BookingForm() {
-  const { step, formData, nextStep, prevStep, updateField } = useBookingForm();
+  const { step, formData, nextStep, prevStep, updateGuests, updateDates, updatePayment } = useBookingForm();
 
   return (
     <div className="border p-6 rounded space-y-4 max-w-md">
@@ -16,9 +16,13 @@ export default function BookingForm() {
         <>
           <GuestSelector
             guests={formData.guests}
-            onChange={(value) => updateField("guests", value)}
+            onChange={updateGuests}
           />
-          <DatePicker />
+          <DatePicker 
+            checkIn={formData.dates.checkIn}
+            checkOut={formData.dates.checkOut}
+            onChange={updateDates}
+          />
           <button onClick={nextStep} className="bg-black text-white px-4 py-2 rounded">
             Continue
           </button>
@@ -41,7 +45,12 @@ export default function BookingForm() {
 
       {step === 3 && (
         <>
-          <PaymentForm />
+          <PaymentForm 
+            cardNumber={formData.payment.cardNumber}
+            expiry={formData.payment.expiry}
+            cvv={formData.payment.cvv}
+            onChange={updatePayment}
+          />
           <div className="flex justify-between">
             <button onClick={prevStep} className="border px-4 py-2 rounded">
               Back

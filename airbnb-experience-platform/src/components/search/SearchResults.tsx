@@ -1,5 +1,7 @@
 "use client";
+import { useMemo } from "react";
 import PropertyCard from "@/components/property/PropertyCard";
+import { useSearchContext } from "@/context/SearchContext";
 
 const mockResults = [
   {
@@ -77,27 +79,61 @@ const mockResults = [
 ];
 
 export default function SearchResults() {
+  const { filters } = useSearchContext();
+
+  const filteredResults = useMemo(() => {
+    return mockResults.filter((property) => {
+      // Filter by location (case-insensitive substring match)
+      if (filters.location && !property.location.toLowerCase().includes(filters.location.toLowerCase())) {
+        return false;
+      }
+
+      // Filter by price range
+      if (property.price < filters.priceRange[0] || property.price > filters.priceRange[1]) {
+        return false;
+      }
+
+      // Filter by rating
+      if (filters.rating > 0 && property.rating < filters.rating) {
+        return false;
+      }
+
+      return true;
+    });
+  }, [filters.location, filters.priceRange, filters.rating]);
+
   return (
     <div>
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-gray-900">
+        <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
           Stays available in your area
         </h2>
-        <p className="text-gray-600 mt-2">Explore our handpicked collection</p>
+        <p className="text-gray-600 dark:text-gray-400 mt-2">
+          {filteredResults.length} properties found
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {mockResults.map((property) => (
-          <PropertyCard key={property.id} {...property} />
-        ))}
-      </div>
+      {filteredResults.length > 0 ? (
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredResults.map((property) => (
+              <PropertyCard key={property.id} {...property} />
+            ))}
+          </div>
 
-      {/* Load More Button */}
-      <div className="mt-12 text-center">
-        <button className="px-8 py-3 border-2 border-gray-900 text-gray-900 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
-          Show more results
-        </button>
-      </div>
+          {/* Load More Button */}
+          <div className="mt-12 text-center">
+            <button className="px-8 py-3 border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              Show more results
+            </button>
+          </div>
+        </>
+      ) : (
+        <div className="text-center py-12">
+          <p className="text-xl text-gray-500 dark:text-gray-400">No properties match your filters.</p>
+          <p className="text-gray-400 dark:text-gray-500 mt-2">Try adjusting your search criteria.</p>
+        </div>
+      )}
     </div>
   );
 }

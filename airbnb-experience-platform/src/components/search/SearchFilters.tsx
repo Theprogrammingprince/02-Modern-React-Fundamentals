@@ -1,13 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useSearchContext } from "@/context/SearchContext";
 import Button from "@/components/shared/Button";
 
 export default function SearchFilters() {
-  const [location, setLocation] = useState("");
-  const [guests, setGuests] = useState(1);
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 500]);
-  const [propertyType, setPropertyType] = useState<string[]>([]);
-  const [rating, setRating] = useState(0);
+  const { filters, updateFilters } = useSearchContext();
 
   const propertyTypes = ["Entire home", "Private room", "Shared room"];
   const amenities = ["WiFi", "Kitchen", "Parking", "Pool", "AC", "Heating"];
@@ -25,9 +21,9 @@ export default function SearchFilters() {
           </label>
           <input
             placeholder="Where are you going?"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+            value={filters.location}
+            onChange={(e) => updateFilters({ location: e.target.value })}
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent"
           />
         </div>
 
@@ -40,9 +36,9 @@ export default function SearchFilters() {
             type="number"
             min={1}
             max={16}
-            value={guests}
-            onChange={(e) => setGuests(Number(e.target.value))}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+            value={filters.guests}
+            onChange={(e) => updateFilters({ guests: Number(e.target.value) })}
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent"
           />
         </div>
       </div>
@@ -56,18 +52,18 @@ export default function SearchFilters() {
               <label className="text-sm text-gray-600">Min</label>
               <input
                 type="number"
-                value={priceRange[0]}
-                onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm"
+                value={filters.priceRange[0]}
+                onChange={(e) => updateFilters({ priceRange: [Number(e.target.value), filters.priceRange[1]] })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm"
               />
             </div>
             <div className="flex-1">
               <label className="text-sm text-gray-600">Max</label>
               <input
                 type="number"
-                value={priceRange[1]}
-                onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm"
+                value={filters.priceRange[1]}
+                onChange={(e) => updateFilters({ priceRange: [filters.priceRange[0], Number(e.target.value)] })}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm"
               />
             </div>
           </div>
@@ -76,13 +72,13 @@ export default function SearchFilters() {
               type="range"
               min="0"
               max="1000"
-              value={priceRange[1]}
-              onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+              value={filters.priceRange[1]}
+              onChange={(e) => updateFilters({ priceRange: [filters.priceRange[0], Number(e.target.value)] })}
               className="flex-1 accent-rose-500 h-2"
             />
           </div>
           <p className="text-sm font-medium text-gray-700">
-            ${priceRange[0]} - ${priceRange[1]} per night
+            ${filters.priceRange[0]} - ${filters.priceRange[1]} per night
           </p>
         </div>
       </div>
@@ -95,13 +91,13 @@ export default function SearchFilters() {
             <label key={pt} className="flex items-center gap-3 cursor-pointer">
               <input
                 type="checkbox"
-                checked={propertyType.includes(pt)}
+                checked={filters.propertyType.includes(pt)}
                 onChange={(e) =>
-                  setPropertyType(
-                    e.target.checked
-                      ? [...propertyType, pt]
-                      : propertyType.filter((t) => t !== pt)
-                  )
+                  updateFilters({
+                    propertyType: e.target.checked
+                      ? [...filters.propertyType, pt]
+                      : filters.propertyType.filter((t) => t !== pt)
+                  })
                 }
                 className="w-4 h-4 accent-rose-500 rounded cursor-pointer"
               />
@@ -133,9 +129,9 @@ export default function SearchFilters() {
           {[4.5, 4.0, 3.5, 3.0].map((r) => (
             <button
               key={r}
-              onClick={() => setRating(r)}
+              onClick={() => updateFilters({ rating: r })}
               className={`px-4 py-2 rounded-lg font-semibold transition-all ${
-                rating === r
+                filters.rating === r
                   ? "bg-rose-500 text-white shadow-md"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
               }`}

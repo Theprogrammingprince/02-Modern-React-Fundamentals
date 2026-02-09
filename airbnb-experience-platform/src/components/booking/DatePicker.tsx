@@ -1,10 +1,12 @@
 "use client";
-import { useState } from "react";
 
-export default function DatePicker() {
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+interface DatePickerProps {
+  checkIn: string;
+  checkOut: string;
+  onChange: (checkIn: string, checkOut: string) => void;
+}
 
+export default function DatePicker({ checkIn, checkOut, onChange }: DatePickerProps) {
   return (
     <div className="space-y-2">
       <label className="block">
@@ -12,7 +14,7 @@ export default function DatePicker() {
         <input
           type="date"
           value={checkIn}
-          onChange={(e) => setCheckIn(e.target.value)}
+          onChange={(e) => onChange(e.target.value, checkOut)}
           className="border p-2 rounded w-full"
         />
       </label>
@@ -22,7 +24,7 @@ export default function DatePicker() {
         <input
           type="date"
           value={checkOut}
-          onChange={(e) => setCheckOut(e.target.value)}
+          onChange={(e) => onChange(checkIn, e.target.value)}
           className="border p-2 rounded w-full"
         />
       </label>

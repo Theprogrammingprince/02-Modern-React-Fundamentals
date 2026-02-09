@@ -13,7 +13,7 @@ export default function PropertyPage({ params }: PropertyPageProps) {
 
   return (
     <main className="p-6 space-y-10">
-      <h1 className="text-3xl font-bold">Property #{id}</h1>
+      <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Property #{id}</h1>
 
       <PropertyGallery
         images={[

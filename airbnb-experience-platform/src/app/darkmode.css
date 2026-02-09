@@ -1,0 +1,256 @@
+/* Dark Mode Custom Styles */
+
+/* Global backgrounds */
+html.dark {
+  background-color: #0a0a0a;
+  color: #ededed;
+}
+
+html.dark body {
+  background-color: #0a0a0a;
+  color: #ededed;
+}
+
+html.dark main {
+  background-color: #0a0a0a;
+  color: #ededed;
+}
+
+/* Text colors */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+  color: #ffffff;
+}
+
+html.dark p {
+  color: #ededed;
+}
+
+html.dark label {
+  color: #e5e7eb;
+}
+
+html.dark span {
+  color: inherit;
+}
+
+/* Input fields */
+html.dark input[type="text"],
+html.dark input[type="number"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark textarea,
+html.dark select {
+  background-color: #1f2937;
+  color: #ffffff;
+  border-color: #374151;
+}
+
+html.dark input[type="text"]::placeholder,
+html.dark input[type="number"]::placeholder,
+html.dark input[type="email"]::placeholder,
+html.dark input[type="password"]::placeholder,
+html.dark textarea::placeholder {
+  color: #9ca3af;
+}
+
+html.dark input[type="text"]:focus,
+html.dark input[type="number"]:focus,
+html.dark input[type="email"]:focus,
+html.dark input[type="password"]:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+}
+
+/* Sections and containers */
+html.dark section {
+  background-color: #0a0a0a;
+  color: #ededed;
+  border-color: #1f2937;
+}
+
+html.dark section h2,
+html.dark section h3,
+html.dark section h4 {
+  color: #ffffff;
+}
+
+html.dark section p {
+  color: #d1d5db;
+}
+
+/* Cards - SearchFilters and PropertyCards */
+html.dark div[class*="bg-white"] {
+  background-color: #1a1a1a;
+  color: #ededed;
+}
+
+html.dark .bg-white {
+  background-color: #1a1a1a;
+  color: #ededed;
+}
+
+/* Borders */
+html.dark [class*="border-gray-200"] {
+  border-color: #374151;
+}
+
+html.dark .border-gray-200 {
+  border-color: #374151;
+}
+
+html.dark .border-gray-300 {
+  border-color: #4b5563;
+}
+
+/* Specific component fixes */
+html.dark .rounded-xl.border.border-gray-200.bg-white {
+  background-color: #1a1a1a;
+  border-color: #374151;
+}
+
+html.dark .rounded-xl.border.border-gray-200.bg-white h2 {
+  color: #ffffff;
+}
+
+html.dark .rounded-xl.border.border-gray-200.bg-white p {
+  color: #d1d5db;
+}
+
+html.dark .rounded-xl.border.border-gray-200.bg-white label {
+  color: #e5e7eb;
+}
+
+/* Property cards */
+html.dark .group.cursor-pointer.rounded-xl.overflow-hidden.border.border-gray-200.bg-white {
+  background-color: #1a1a1a;
+  border-color: #374151;
+  color: #ededed;
+}
+
+html.dark .group.cursor-pointer.rounded-xl.overflow-hidden.border.border-gray-200.bg-white h3 {
+  color: #ffffff;
+}
+
+html.dark .group.cursor-pointer.rounded-xl.overflow-hidden.border.border-gray-200.bg-white p {
+  color: #d1d5db;
+}
+
+/* Hero section background fix */
+html.dark section[class*="from-rose-50"] {
+  background: linear-gradient(to right, #1a1a1a, #1a1a1a);
+}
+
+html.dark .bg-gradient-to-r.from-rose-50.to-orange-50 {
+  background: linear-gradient(to right, #1a1a1a, #1a1a1a);
+}
+
+html.dark .bg-gradient-to-br.from-white {
+  background: linear-gradient(to bottom right, #0a0a0a, #0a0a0a);
+}
+
+/* Buttons */
+html.dark button {
+  color: inherit;
+}
+
+html.dark button.bg-gray-100 {
+  background-color: #1f2937;
+  color: #ededed;
+  border-color: #374151;
+}
+
+html.dark button.bg-gray-100:hover {
+  background-color: #2d3748;
+}
+
+html.dark button.bg-white {
+  background-color: #1a1a1a;
+  color: #ededed;
+  border-color: #374151;
+}
+
+/* Links */
+html.dark a {
+  color: #f87171;
+}
+
+html.dark a:hover {
+  color: #fca5a5;
+}
+
+/* Gradient overlays */
+html.dark .bg-gradient-to-br,
+html.dark .bg-gradient-to-r,
+html.dark .bg-gradient-to-l {
+  background: #0a0a0a;
+}
+
+/* Specific text color fixes */
+html.dark .text-gray-900 {
+  color: #ffffff;
+}
+
+html.dark .text-gray-600 {
+  color: #d1d5db;
+}
+
+html.dark .text-gray-700 {
+  color: #e5e7eb;
+}
+
+html.dark .text-gray-500 {
+  color: #9ca3af;
+}
+
+/* Background color fixes */
+html.dark .bg-gray-50 {
+  background-color: #0a0a0a;
+}
+
+html.dark .bg-gray-100 {
+  background-color: #1f2937;
+}
+
+html.dark .bg-gray-200 {
+  background-color: #2d3748;
+}
+
+html.dark .bg-rose-50 {
+  background-color: #1a1a1a;
+}
+
+html.dark .bg-orange-50 {
+  background-color: #1a1a1a;
+}
+
+/* Range input */
+html.dark input[type="range"] {
+  background: transparent;
+  accent-color: #ec4899;
+}
+
+/* Checkbox and radio */
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+  accent-color: #ec4899;
+}
+
+/* Scrollbar */
+html.dark ::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
